@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haemodynamics in Cardiology — A Comprehensive Guide</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@latest/dist/full.min.css" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root { --accent: #dc2626; --accent-light: #fee2e2; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f8fafc; color: #1e293b; }
+        .ref { 
+            cursor: pointer; color: var(--accent); font-weight: 700; font-size: .7rem;
+            vertical-align: super; margin-left: 2px; text-decoration: none;
+            transition: color .2s;
+        }
+        .ref:hover { color: #991b1b; text-decoration: underline; }
+        .hero {
+            background: linear-gradient(135deg, #1e1b4b 0%, #7f1d1d 100%);
+            color: white; padding: 4rem 2rem; text-align: center;
+        }
+        .hero h1 { font-size: 2.8rem; font-weight: 800; letter-spacing: -1px; }
+        .hero p  { font-size: 1.15rem; opacity: .85; max-width: 700px; margin: 1rem auto 0; }
+        .card-section {
+            background: white; border-radius: 1rem; box-shadow: 0 1px 3px rgba(0,0,0,.08);
+            padding: 2rem 2.5rem; margin-bottom: 2rem;
+        }
+        .card-section h2 {
+            font-size: 1.6rem; font-weight: 700; color: #1e1b4b;
+            border-left: 5px solid var(--accent); padding-left: .75rem; margin-bottom: 1rem;
+        }
+        .card-section h3 { font-size: 1.15rem; font-weight: 600; color: #4c1d95; margin-top: 1.2rem; }
+        .formula-box {
+            background: #fef3c7; border-left: 4px solid #f59e0b;
+            padding: .75rem 1.25rem; border-radius: .5rem; margin: .75rem 0;
+            font-family: 'Courier New', monospace; font-size: .95rem;
+        }
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+        th { background: #1e1b4b; color: white; padding: .6rem 1rem; text-align: left; font-size: .85rem; }
+        td { padding: .55rem 1rem; border-bottom: 1px solid #e2e8f0; font-size: .9rem; }
+        tr:nth-child(even) td { background: #f8fafc; }
+        .toc a { color: #4c1d95; text-decoration: none; }
+        .toc a:hover { text-decoration: underline; }
+        .toc li { margin: .35rem 0; }
+        .ref-list { font-size: .82rem; line-height: 1.8; }
+        .ref-list li { margin-bottom: .3rem; }
+        .badge { display: inline-block; background: var(--accent-light); color: var(--accent);
+                 font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-right: 4px; }
+        .impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+        .impact-card {
+            background: linear-gradient(135deg,#f0f9ff,#eff6ff);
+            border: 1px solid #bfdbfe; border-radius: .75rem; padding: 1.25rem;
+        }
+        .impact-card h4 { color: #1e3a8a; font-weight: 700; margin-bottom: .4rem; }
+        @media(max-width:768px){
+            .hero h1 { font-size: 1.8rem; }
+            .card-section { padding: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ====== HERO ====== -->
+<div class="hero">
+    <p class="badge" style="background:rgba(255,255,255,.15);color:white;font-size:.8rem;">Cardiology &bull; Physiology &bull; Evidence-Based</p>
+    <h1>Haemodynamics in Cardiology</h1>
+    <p>A comprehensive, sentence-referenced guide to the principles, mechanisms, and clinical impact of cardiovascular haemodynamics.</p>
+</div>
+
+<div class="max-w-5xl mx-auto px-4 py-10">
+
+<!-- ====== TABLE OF CONTENTS ====== -->
+<div class="card-section toc">
+    <h2 id="toc">Table of Contents</h2>
+    <ol class="list-decimal pl-6 space-y-1">
+        <li><a href="#definition">What Is Haemodynamics?</a></li>
+        <li><a href="#fundamentals">Fundamental Physical Laws</a></li>
+        <li><a href="#cardiac-cycle">The Cardiac Cycle</a></li>
+        <li><a href="#cardiac-output">Cardiac Output &amp; Stroke Volume</a></li>
+        <li><a href="#preload-afterload">Preload, Afterload &amp; Contractility</a></li>
+        <li><a href="#frank-starling">The Frank-Starling Mechanism</a></li>
+        <li><a href="#svr">Systemic Vascular Resistance</a></li>
+        <li><a href="#blood-pressure">Blood Pressure Regulation</a></li>
+        <li><a href="#flow-types">Laminar vs. Turbulent Flow</a></li>
+        <li><a href="#viscosity">Blood Viscosity &amp; Vessel Compliance</a></li>
+        <li><a href="#venous-return">Venous Return</a></li>
+        <li><a href="#pulmonary">Pulmonary Haemodynamics</a></li>
+        <li><a href="#monitoring">Haemodynamic Monitoring</a></li>
+        <li><a href="#clinical-impact">Clinical Impact — Where Haemodynamics Matter</a></li>
+        <li><a href="#pharmacology">Pharmacological Interventions</a></li>
+        <li><a href="#references">References</a></li>
+    </ol>
+</div>
+
+<!-- ====== 1. DEFINITION ====== -->
+<div class="card-section" id="definition">
+    <h2>1 &mdash; What Is Haemodynamics?</h2>
+    <p>Haemodynamics refers to the governing principles of blood flow and its behaviour within the blood vessels.<a class="ref" href="#ref1">[1]</a>
+    It encompasses the physical forces that drive blood through the circulatory system, including pressure gradients, vascular resistance, and cardiac pump function.<a class="ref" href="#ref1">[1]</a>
+    In cardiology, understanding haemodynamics is essential because the cardiovascular system's primary purpose is to deliver oxygenated blood and nutrients to every organ while removing metabolic waste.<a class="ref" href="#ref2">[2]</a>
+    Cardiac output — the volume of blood pumped per minute — is the primary mechanism for providing blood flow to the brain and vital organs.<a class="ref" href="#ref2">[2]</a></p>
+</div>
+
+<!-- ====== 2. FUNDAMENTAL LAWS ====== -->
+<div class="card-section" id="fundamentals">
+    <h2>2 &mdash; Fundamental Physical Laws</h2>
+
+    <h3>Ohm's Law of Fluid Flow</h3>
+    <p>Pressure differences in cardiac output and vessel compliance create blood flow, and this governing principle is quantified by Ohm's law of fluid flow.<a class="ref" href="#ref1">[1]</a></p>
+    <div class="formula-box">Q = ΔP / R &nbsp;&nbsp;(Flow = Pressure Gradient ÷ Resistance)</div>
+    <p>Here, Q represents flow, ΔP is the pressure gradient between two points, and R is the vascular resistance opposing that flow.<a class="ref" href="#ref1">[1]</a></p>
+
+    <h3>Poiseuille's Law</h3>
+    <p>Poiseuille's law remains a central result in the area of haemodynamics, describing the factors that determine resistance in a cylindrical vessel.<a class="ref" href="#ref7">[7]</a>
+    It demonstrates that a reduction in the diameter of a blood vessel by one-half allows for only 1/16 of the previous blood flow, because resistance is inversely proportional to the fourth power of the radius (r⁴).<a class="ref" href="#ref4">[4]</a></p>
+
+    <h3>Resistance in Series &amp; Parallel</h3>
+    <p>In a continuous vessel or vessels arranged one after another, resistances add up: R<sub>tot</sub> = R₁ + R₂ + R₃…<a class="ref" href="#ref1">[1]</a>
+    When vessels diverge into multiple parallel paths (e.g., capillary beds), the reciprocals of resistances add, meaning that adding vessels in parallel reduces total resistance.<a class="ref" href="#ref1">[1]</a></p>
+
+    <h3>Reynolds Number</h3>
+    <p>The Reynolds number models the conditions under which a fluid transitions from laminar to turbulent flow.<a class="ref" href="#ref1">[1]</a></p>
+    <div class="formula-box">Re = (ρ × V × D) / μ &nbsp;&nbsp;(ρ=density, V=velocity, D=diameter, μ=viscosity)</div>
+    <p>Turbulence is more likely at high Reynolds numbers.<a class="ref" href="#ref1">[1]</a></p>
+</div>
+
+<!-- ====== 3. CARDIAC CYCLE ====== -->
+<div class="card-section" id="cardiac-cycle">
+    <h2>3 &mdash; The Cardiac Cycle</h2>
+    <p>The cardiac cycle is a rhythmic series of pressure changes within the heart chambers, resulting in the organised movement of blood through the heart and the systemic and pulmonary circuits.<a class="ref" href="#ref5">[5]</a>
+    The Wiggers diagram is the classical graphical representation of the cardiac cycle, showing the relationship between the ECG, ventricular pressure, ventricular volume, and heart sounds.<a class="ref" href="#ref5">[5]</a></p>
+
+    <h3>Phases of the Cardiac Cycle</h3>
+    <table>
+        <thead>
+            <tr><th>Phase</th><th>Category</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Isovolumic Relaxation</strong></td><td>Early Diastole</td>
+                <td>Begins after the aortic valve closes; both valves are shut; ventricular pressure drops rapidly while volume stays constant, creating the pressure gradient necessary for filling.<a class="ref" href="#ref5">[5]</a></td>
+            </tr>
+            <tr>
+                <td><strong>Ventricular Filling</strong></td><td>Mid–Late Diastole</td>
+                <td>Ventricular pressure falls below atrial pressure, the mitral (or tricuspid) valve opens, and blood flows from the atria into the expanding ventricles.<a class="ref" href="#ref5">[5]</a></td>
+            </tr>
+            <tr>
+                <td><strong>Isovolumic Contraction</strong></td><td>Early Systole</td>
+                <td>The mitral/tricuspid valves close (producing the S1 heart sound); pressure builds in the ventricle while volume remains constant because the aortic/pulmonic valves are not yet open.<a class="ref" href="#ref5">[5]</a></td>
+            </tr>
+            <tr>
+                <td><strong>Rapid Ventricular Ejection</strong></td><td>Mid–Late Systole</td>
+                <td>Ventricular pressure exceeds arterial pressure, forcing the semilunar valves open; in a healthy heart, more than 60% of blood volume is ejected; the phase ends with the closure of the aortic/pulmonic valves (producing S2).<a class="ref" href="#ref5">[5]</a></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Normal Haemodynamic Pressures</h3>
+    <table>
+        <thead><tr><th>Chamber / Vessel</th><th>Systolic (mmHg)</th><th>Diastolic (mmHg)</th></tr></thead>
+        <tbody>
+            <tr><td>Left Ventricle</td><td>120</td><td>15<a class="ref" href="#ref5">[5]</a></td></tr>
+            <tr><td>Aorta</td><td>120</td><td>80<a class="ref" href="#ref5">[5]</a></td></tr>
+            <tr><td>Right Ventricle</td><td>25</td><td>5<a class="ref" href="#ref5">[5]</a></td></tr>
+            <tr><td>Pulmonary Artery</td><td>25</td><td>10<a class="ref" href="#ref5">[5]</a></td></tr>
+            <tr><td>Right Atrium (mean)</td><td colspan="2">4–5<a class="ref" href="#ref5">[5]</a></td></tr>
+        </tbody>
+    </table>
+
+    <p>During systole the heart distends blood vessels, storing potential energy in their elastic walls; during diastole this elastic recoil helps propel blood forward.<a class="ref" href="#ref5">[5]</a>
+    The pressure and volume changes are directly driven by Ca²⁺ ions entering myocytes, which triggers contraction.<a class="ref" href="#ref5">[5]</a>
+    There is a slight time gap between electrical depolarisation (ECG signal) and the physical application of myocardial force — for example, the QRS complex on an ECG immediately precedes ventricular systole.<a class="ref" href="#ref5">[5]</a></p>
+</div>
+
+<!-- ====== 4. CARDIAC OUTPUT ====== -->
+<div class="card-section" id="cardiac-output">
+    <h2>4 &mdash; Cardiac Output &amp; Stroke Volume</h2>
+    <p>Cardiac output (CO) is defined as the amount of blood pumped by the heart per minute.<a class="ref" href="#ref2">[2]</a>
+    Stroke volume (SV) is the volume of blood ejected by the heart with each beat.<a class="ref" href="#ref2">[2]</a>
+    Heart rate is determined by the sinoatrial (SA) node, with an intrinsic rate of 60–100 beats per minute.<a class="ref" href="#ref2">[2]</a></p>
+
+    <div class="formula-box">
+        CO = HR × SV<br>
+        SV = EDV − ESV<br>
+        EF = SV / EDV<br>
+        CO = MAP / TPR &nbsp;&nbsp;(haemodynamic form)<br>
+        CO = VO₂ / (a-v O₂ difference) &nbsp;&nbsp;(Fick's Principle)
+    </div>
+
+    <p>End-diastolic volume (EDV) is the volume of blood in the ventricles at the end of diastole (filling), and end-systolic volume (ESV) is the volume remaining after contraction.<a class="ref" href="#ref2">[2]</a>
+    Ejection fraction (EF) is the fraction of blood ejected from the left ventricle with each contraction; a normal EF is 55–65%.<a class="ref" href="#ref2">[2]</a>
+    At rest, typical cardiac output is 5–6 L/min, while elite athletes during exercise can achieve over 35 L/min.<a class="ref" href="#ref2">[2]</a></p>
+
+    <h3>Fick's Principle</h3>
+    <p>The Fick principle calculates cardiac output by measuring oxygen exchange through a capillary bed.<a class="ref" href="#ref2">[2]</a>
+    Another common technique is the thermodilution method, which measures temperature changes between a proximal catheter port (in the superior/inferior vena cava or right atrium) and a distal thermistor in the pulmonary arteries.<a class="ref" href="#ref2">[2]</a></p>
+</div>
+
+<!-- ====== 5. PRELOAD, AFTERLOAD, CONTRACTILITY ====== -->
+<div class="card-section" id="preload-afterload">
+    <h2>5 &mdash; Preload, Afterload &amp; Contractility</h2>
+    <p>These three variables are the primary determinants of stroke volume and, by extension, cardiac output.<a class="ref" href="#ref2">[2]</a></p>
+
+    <h3>Preload</h3>
+    <p>Preload is the passive muscle tension in the ventricles at rest, proportional to end-diastolic volume (EDV).<a class="ref" href="#ref2">[2]</a>
+    It is measured as left ventricular end-diastolic volume or end-diastolic pressure (EDP), and represents the degree of myocardial fibre stretch at the end of diastole.<a class="ref" href="#ref3">[3]</a>
+    An increased preload (stretching of heart muscles via higher EDV) results in a more forceful contraction, as described by the Frank-Starling law.<a class="ref" href="#ref2">[2]</a></p>
+
+    <h3>Afterload</h3>
+    <p>Afterload is the total tension or resistance the ventricles must overcome to eject blood at the beginning of systole.<a class="ref" href="#ref3">[3]</a>
+    It is proportionate to systemic blood pressure and is <strong>inversely</strong> related to stroke volume — meaning higher afterload reduces the amount of blood the heart can eject per beat.<a class="ref" href="#ref2">[2]</a></p>
+
+    <h3>Contractility (Inotropy)</h3>
+    <p>Contractility is the inherent force of myocyte contraction, independent of preload and afterload; increased contractility increases stroke volume.<a class="ref" href="#ref2">[2]</a>
+    The body modulates cardiac output via the autonomic nervous system, endocrine, and paracrine signalling, affecting chronotropy (heart rate), dromotropy (conduction speed), and lusitropy (rate of myocardial relaxation).<a class="ref" href="#ref2">[2]</a></p>
+</div>
+
+<!-- ====== 6. FRANK-STARLING ====== -->
+<div class="card-section" id="frank-starling">
+    <h2>6 &mdash; The Frank-Starling Mechanism</h2>
+    <p>The Frank-Starling law is the physiological observation that ventricular output increases in relation to an increase in preload (end-diastolic pressure).<a class="ref" href="#ref3">[3]</a>
+    This relationship is based on a predictable link between the initial length of myocardial fibres (sarcomeres) and the tension or force generated by contraction.<a class="ref" href="#ref3">[3]</a>
+    There is an optimal sarcomere length at which muscle fibre tension is greatest; if sarcomeres are too close together or too far apart relative to this length, contraction strength decreases.<a class="ref" href="#ref3">[3]</a></p>
+
+    <h3>Upward Shift of the Curve</h3>
+    <p>An upward shift means increased cardiac performance for a given preload, caused by increased contractility (inotropy) or decreased afterload.<a class="ref" href="#ref3">[3]</a>
+    Physiologically, catecholamines such as norepinephrine released during exercise bind to myocyte beta-1-adrenergic receptors (G-protein-coupled receptors), triggering increased Ca²⁺ release from the sarcoplasmic reticulum, which enhances contractile force.<a class="ref" href="#ref3">[3]</a></p>
+
+    <h3>Downward Shift of the Curve</h3>
+    <p>A downward shift represents decreased performance per preload, caused by decreased contractility or increased afterload.<a class="ref" href="#ref3">[3]</a>
+    Common causes of decreased contractility include systolic heart failure, myocardial infarction (loss of myocardium), acute beta-blocker administration, non-dihydropyridine Ca²⁺ channel blockers, and dilated cardiomyopathy.<a class="ref" href="#ref3">[3]</a></p>
+
+    <h3>Compensation in Heart Failure</h3>
+    <p>When stroke volume falls due to impaired contractility, the ventricle does not empty completely, and blood accumulates, increasing EDV.<a class="ref" href="#ref3">[3]</a>
+    This stretches the myocardial fibres further, inducing a stronger contraction via the Frank-Starling mechanism to preserve cardiac output.<a class="ref" href="#ref3">[3]</a>
+    However, in severe failure the curve becomes nearly flat at high volumes; further increases in filling do not increase output but instead lead to <strong>pulmonary congestion</strong> because left ventricular pressure surpasses the hydrostatic forces of the pulmonary venous system.<a class="ref" href="#ref3">[3]</a></p>
+</div>
+
+<!-- ====== 7. SVR ====== -->
+<div class="card-section" id="svr">
+    <h2>7 &mdash; Systemic Vascular Resistance (SVR)</h2>
+    <p>Systemic vascular resistance (SVR), also known as total peripheral resistance (TPR), is the amount of force exerted on circulating blood by the body's vasculature.<a class="ref" href="#ref4">[4]</a>
+    Mean arterial pressure (MAP) equals cardiac output multiplied by TPR: MAP = CO × TPR.<a class="ref" href="#ref4">[4]</a></p>
+
+    <h3>Three Determinants of SVR</h3>
+    <table>
+        <thead><tr><th>Factor</th><th>Description</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Vessel Length</strong></td><td>The total length of blood vessels in the body; generally constant in adults.<a class="ref" href="#ref4">[4]</a></td></tr>
+            <tr><td><strong>Vessel Diameter</strong></td><td>The most dynamic factor; small changes have a massive impact because of the fourth-power relationship (r⁴).<a class="ref" href="#ref4">[4]</a></td></tr>
+            <tr><td><strong>Blood Viscosity</strong></td><td>Determined by cellular and protein content; polycythaemia increases viscosity and SVR, while anaemia decreases them.<a class="ref" href="#ref4">[4]</a></td></tr>
+        </tbody>
+    </table>
+
+    <h3>Vascular Wall Structure</h3>
+    <p>The tunica adventitia (outermost layer) is composed of strong fibrous connective tissue and prevents vessels from bursting under high pressure.<a class="ref" href="#ref4">[4]</a>
+    The tunica intima (innermost) regulates vascular tone by releasing nitric oxide (NO) and prostaglandins as vasodilators; endothelial damage reduces these substances, leading to local vasoconstriction and increased SVR.<a class="ref" href="#ref4">[4]</a>
+    The tunica media (middle layer) contains elastic connective tissue and smooth muscle; it is the most significant layer for maintaining blood pressure.<a class="ref" href="#ref4">[4]</a>
+    Elastic fibres maintain blood pressure and flow during diastole by exerting force back onto the blood after the heart relaxes.<a class="ref" href="#ref4">[4]</a></p>
+
+    <h3>Regulation by the Autonomic Nervous System</h3>
+    <p>SVR is primarily regulated by the sympathetic nervous system via post-ganglionic noradrenergic neurons.<a class="ref" href="#ref4">[4]</a>
+    Norepinephrine is released onto alpha-1 or alpha-2 adrenergic receptors on arteriolar smooth muscle, which is classified as unitary smooth muscle where each muscle cell is individually innervated.<a class="ref" href="#ref4">[4]</a></p>
+</div>
+
+<!-- ====== 8. BLOOD PRESSURE ====== -->
+<div class="card-section" id="blood-pressure">
+    <h2>8 &mdash; Blood Pressure Regulation</h2>
+    <p>Blood pressure is the product of cardiac output and systemic vascular resistance (MAP = CO × SVR), so any change in either variable directly affects blood pressure.<a class="ref" href="#ref4">[4]</a></p>
+
+    <h3>Renin-Angiotensin-Aldosterone System (RAAS)</h3>
+    <p>Decreased blood flow to the kidneys triggers the RAAS.<a class="ref" href="#ref1">[1]</a>
+    Angiotensin II is a potent vasoconstrictor that increases vascular resistance.<a class="ref" href="#ref1">[1]</a>
+    It also directly signals smooth muscle in arterioles (specifically in nephrons) to increase tone and constriction, and promotes sodium retention to increase blood volume.<a class="ref" href="#ref4">[4]</a>
+    Aldosterone causes sodium reabsorption in the distal tubule, increasing blood volume and pressure.<a class="ref" href="#ref1">[1]</a></p>
+
+    <h3>Catecholamine Response</h3>
+    <p>Stress and anxiety release epinephrine and norepinephrine, which increase cardiac contractility and vascular resistance through vasoconstriction.<a class="ref" href="#ref1">[1]</a></p>
+
+    <h3>Measuring Blood Pressure — Korotkoff Sounds</h3>
+    <p>When measuring blood pressure with a sphygmomanometer, Korotkoff sounds are heard when cuff pressure allows turbulent flow to begin (indicating systolic BP).<a class="ref" href="#ref1">[1]</a>
+    Silence returns when flow becomes fully laminar (indicating diastolic BP).<a class="ref" href="#ref1">[1]</a></p>
+</div>
+
+<!-- ====== 9. FLOW TYPES ====== -->
+<div class="card-section" id="flow-types">
+    <h2>9 &mdash; Laminar vs. Turbulent Flow</h2>
+    <p>Laminar flow is the normal, silent blood flow characterised by a gradient of velocities — highest in the centre of the vessel and lowest at the vessel wall due to friction (shear stress).<a class="ref" href="#ref1">[1]</a>
+    Turbulent flow is disordered blood flow that creates audible vibrations, heard clinically as murmurs or Korotkoff sounds.<a class="ref" href="#ref1">[1]</a>
+    Turbulence is more likely at high Reynolds numbers, which occur with increased blood velocity, larger vessel diameter, greater blood density, or reduced viscosity.<a class="ref" href="#ref1">[1]</a></p>
+
+    <h3>Clinical Significance of Turbulent Flow</h3>
+    <p>Systolic murmurs (heard between S1 and S2) usually involve blood leaving the ventricle and include conditions such as mitral regurgitation (MR), aortic stenosis (AS), and hypertrophic obstructive cardiomyopathy (HOCM).<a class="ref" href="#ref5">[5]</a>
+    Diastolic murmurs (heard after S2) usually involve blood entering the ventricle and include mitral stenosis (MS) and aortic regurgitation (AR).<a class="ref" href="#ref5">[5]</a></p>
+</div>
+
+<!-- ====== 10. VISCOSITY & COMPLIANCE ====== -->
+<div class="card-section" id="viscosity">
+    <h2>10 &mdash; Blood Viscosity &amp; Vessel Compliance</h2>
+    <h3>Viscosity</h3>
+    <p>Viscosity is a measure of blood's internal friction, determined by its constituents — cells and proteins.<a class="ref" href="#ref1">[1]</a>
+    Polycythaemia (abnormally high red blood cell levels) increases viscosity and SVR, while anaemia (low red blood cell levels) decreases viscosity and SVR.<a class="ref" href="#ref4">[4]</a></p>
+
+    <h3>Vessel Compliance</h3>
+    <p>Compliance (C) is the measure of a vessel's ability to distend in response to pressure, calculated as C = ΔV / ΔP (change in volume divided by change in pressure).<a class="ref" href="#ref1">[1]</a>
+    Veins have higher compliance (are less muscular and thicker-walled) than arteries, allowing them to act as a low-pressure, low-resistance system, while arteries are a high-pressure system.<a class="ref" href="#ref1">[1]</a>
+    Age-related loss of endothelial compliance (stiffening) results in increased blood pressure, cardiac hypertrophy (thickening of the heart muscle), and risk of haemorrhagic stroke.<a class="ref" href="#ref1">[1]</a></p>
+</div>
+
+<!-- ====== 11. VENOUS RETURN ====== -->
+<div class="card-section" id="venous-return">
+    <h2>11 &mdash; Venous Return</h2>
+    <p>Approximately 60% of blood is stored in capacitance vessels (veins), and venous return (VR) is altered by venoconstriction and changes in central venous pressure.<a class="ref" href="#ref2">[2]</a>
+    Diastole is when the blood vessels return blood to the heart to prepare for the next ventricular contraction.<a class="ref" href="#ref5">[5]</a>
+    The arteriolar reflex causes arterioles to constrict in response to high systemic pressure to protect the delicate capillary beds downstream.<a class="ref" href="#ref1">[1]</a></p>
+</div>
+
+<!-- ====== 12. PULMONARY HAEMODYNAMICS ====== -->
+<div class="card-section" id="pulmonary">
+    <h2>12 &mdash; Pulmonary Haemodynamics</h2>
+    <p>Pulmonary arterioles are uniquely responsive to oxygen; hypoxia causes <strong>vasoconstriction</strong> (the opposite of systemic vessels), which increases pulmonary vascular resistance.<a class="ref" href="#ref1">[1]</a>
+    Normal pulmonary artery pressures are approximately 25/10 mmHg (systolic/diastolic).<a class="ref" href="#ref5">[5]</a></p>
+
+    <h3>Pulmonary Hypertension — Classification</h3>
+    <table>
+        <thead><tr><th>Class</th><th>Cause</th></tr></thead>
+        <tbody>
+            <tr><td>1</td><td>Idiopathic or heritable (fibrosis or toxins).<a class="ref" href="#ref1">[1]</a></td></tr>
+            <tr><td>2</td><td>Secondary to left heart failure (vascular congestion).<a class="ref" href="#ref1">[1]</a></td></tr>
+            <tr><td>3</td><td>Secondary to lung disease and hypoxia (vasoconstriction).<a class="ref" href="#ref1">[1]</a></td></tr>
+            <tr><td>4</td><td>Thromboembolic — emboli block parallel pathways, increasing net resistance.<a class="ref" href="#ref1">[1]</a></td></tr>
+            <tr><td>5</td><td>Unclear aetiology.<a class="ref" href="#ref1">[1]</a></td></tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- ====== 13. MONITORING ====== -->
+<div class="card-section" id="monitoring">
+    <h2>13 &mdash; Haemodynamic Monitoring</h2>
+    <p>SVR is calculated clinically using MAP and cardiac output, often estimated via ultrasound.<a class="ref" href="#ref4">[4]</a>
+    The Fick principle uses oxygen exchange through a capillary bed to derive cardiac output.<a class="ref" href="#ref2">[2]</a>
+    The thermodilution method measures temperature changes in blood between a proximal catheter port and a distal thermistor in the pulmonary arteries.<a class="ref" href="#ref2">[2]</a>
+    Haemodynamic monitoring in acute heart failure can provide a wide range of parameters that impact management and clinical decision-making.<a class="ref" href="#ref6">[6]</a>
+    Remote haemodynamic monitoring of pulmonary artery pressures in patients with chronic heart failure (e.g., the MONITOR-HF trial) represents a growing clinical application.<a class="ref" href="#ref8">[8]</a></p>
+
+    <h3>Physical Examination Clues</h3>
+    <p>Because the jugular veins are continuous with the right atria, jugular venous distension (JVD) is used at the bedside to estimate right atrial pressure.<a class="ref" href="#ref5">[5]</a>
+    Poor forward flow in the right heart results in systemic backup, manifesting as pedal oedema.<a class="ref" href="#ref5">[5]</a></p>
+</div>
+
+<!-- ====== 14. CLINICAL IMPACT ====== -->
+<div class="card-section" id="clinical-impact">
+    <h2>14 &mdash; Clinical Impact — Where Haemodynamics Matter</h2>
+    <div class="impact-grid">
+
+        <div class="impact-card">
+            <h4>❤️ Heart Failure</h4>
+            <p>Heart failure with preserved ejection fraction (HFpEF, EF ≥ 50%) is usually caused by ventricular stiffness and inability to relax, while heart failure with reduced ejection fraction (HFrEF, EF ≤ 40%) is caused by the heart's inability to contract with enough force.<a class="ref" href="#ref2">[2]</a>
+            Systolic heart failure is characterised by ventricular dilation and a decreased ability to contract, while diastolic heart failure involves poor myocardial distension/relaxation (impaired lusitropy), often due to a thickened myocardium.<a class="ref" href="#ref5">[5]</a></p>
+        </div>
+
+        <div class="impact-card">
+            <h4>⚡ Shock States</h4>
+            <p>Shock occurs when reduced cardiac output results in the inability to perfuse tissues.<a class="ref" href="#ref2">[2]</a>
+            Categories include cardiogenic (originating from the heart), distributive (abnormal blood distribution, e.g. sepsis), hypovolemic (low blood volume), and obstructive (physical obstruction such as tamponade or emboli).<a class="ref" href="#ref2">[2]</a>
+            Septic and anaphylactic shock involve massive cytokine release causing a pathologic drop in SVR, while neurogenic shock results from loss of sympathetic input to vascular myocytes causing them to relax.<a class="ref" href="#ref4">[4]</a></p>
+        </div>
+
+        <div class="impact-card">
+            <h4>🫀 Valvular Heart Disease</h4>
+            <p>Heart sounds S1 (closure of mitral and tricuspid valves) and S2 (closure of aortic and pulmonic valves) mark the transitions of the cardiac cycle.<a class="ref" href="#ref5">[5]</a>
+            Murmurs are audible turbulent flow indicating valvular pathology or cardiac defects.<a class="ref" href="#ref1">[1]</a></p>
+        </div>
+
+        <div class="impact-card">
+            <h4>🧬 Vascular Disease &amp; Atherosclerosis</h4>
+            <p>Chronic hyperglycaemia in diabetes mellitus causes non-enzymatic glycosylation of basement membranes, contributing to atheroma formation.<a class="ref" href="#ref4">[4]</a>
+            Hypertension causes arteriolosclerosis (either hyaline or hyperplastic).<a class="ref" href="#ref4">[4]</a>
+            Smoking causes endothelial damage, contributing to arteriosclerosis.<a class="ref" href="#ref4">[4]</a></p>
+        </div>
+
+        <div class="impact-card">
+            <h4>🫁 Pulmonary Hypertension</h4>
+            <p>Pulmonary hypertension causes remodelling of pulmonary vessels, decreasing compliance and increasing cardiac workload.<a class="ref" href="#ref4">[4]</a>
+            Thromboembolic pulmonary hypertension (Class 4) occurs when emboli block parallel vascular pathways, increasing net resistance.<a class="ref" href="#ref1">[1]</a></p>
+        </div>
+
+        <div class="impact-card">
+            <h4>🩺 Congenital Heart Disease</h4>
+            <p>A ventricular septal defect (VSD) is an opening in the septum that causes a left-to-right shunt.<a class="ref" href="#ref5">[5]</a>
+            Eisenmenger syndrome occurs in a chronic VSD where right ventricular remodelling causes the shunt to reverse (right-to-left), leading to decreased lung perfusion and cyanosis.<a class="ref" href="#ref5">[5]</a></p>
+        </div>
+
+        <div class="impact-card">
+            <h4>🏥 Renal Artery Stenosis</h4>
+            <p>Decreased renal blood flow caused by renal artery stenosis causes a pathological increase in renin, leading to hypertension resistant to typical treatments.<a class="ref" href="#ref1">[1]</a></p>
+        </div>
+
+        <div class="impact-card">
+            <h4>🧪 Cellular Oxygen Deprivation</h4>
+            <p>Blood supply should ideally be matched to oxygen consumption; if blood supply is insufficient, cells shift to anaerobic metabolism.<a class="ref" href="#ref2">[2]</a>
+            This results in lactic acid generation, reduced cellular pH, enzyme denaturation, and altered membrane potentials.<a class="ref" href="#ref2">[2]</a></p>
+        </div>
+
+    </div>
+
+    <h3>Primary Prevention Targets</h3>
+    <table>
+        <thead><tr><th>Parameter</th><th>Target</th></tr></thead>
+        <tbody>
+            <tr><td>BMI</td><td>&lt; 25 kg/m²<a class="ref" href="#ref2">[2]</a></td></tr>
+            <tr><td>Blood Pressure</td><td>&lt; 140/90 mmHg<a class="ref" href="#ref2">[2]</a></td></tr>
+            <tr><td>LDL Cholesterol</td><td>&lt; 130 mg/dL<a class="ref" href="#ref2">[2]</a></td></tr>
+            <tr><td>HDL Cholesterol</td><td>&gt; 35 mg/dL<a class="ref" href="#ref2">[2]</a></td></tr>
+            <tr><td>HbA1c</td><td>&lt; 6.5%<a class="ref" href="#ref2">[2]</a></td></tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- ====== 15. PHARMACOLOGY ====== -->
+<div class="card-section" id="pharmacology">
+    <h2>15 &mdash; Pharmacological Interventions Targeting Haemodynamics</h2>
+
+    <table>
+        <thead><tr><th>Drug Class</th><th>Mechanism</th><th>Haemodynamic Effect</th></tr></thead>
+        <tbody>
+            <tr>
+                <td><strong>Beta-Blockers</strong></td>
+                <td>Block beta-adrenergic receptors on myocytes.<a class="ref" href="#ref1">[1]</a></td>
+                <td>Decrease contractility and heart rate.<a class="ref" href="#ref1">[1]</a></td>
+            </tr>
+            <tr>
+                <td><strong>Non-DHP Ca²⁺ Channel Blockers</strong> (Verapamil, Diltiazem)</td>
+                <td>Block calcium channels on smooth muscle and myocytes, preventing Ca²⁺/calmodulin complex formation.<a class="ref" href="#ref4">[4]</a></td>
+                <td>Decrease contractility and SVR.<a class="ref" href="#ref1">[1]</a></td>
+            </tr>
+            <tr>
+                <td><strong>DHP Ca²⁺ Channel Blockers</strong> (Amlodipine)</td>
+                <td>Selectively block calcium channels on vascular smooth muscle.<a class="ref" href="#ref1">[1]</a></td>
+                <td>Decrease SVR (vasodilation).<a class="ref" href="#ref1">[1]</a></td>
+            </tr>
+            <tr>
+                <td><strong>ACE Inhibitors</strong></td>
+                <td>Block the conversion of angiotensin I to angiotensin II.<a class="ref" href="#ref1">[1]</a></td>
+                <td>Decrease SVR and reduce blood volume.<a class="ref" href="#ref1">[1]</a></td>
+            </tr>
+            <tr>
+                <td><strong>Nitrates</strong></td>
+                <td>Promote venous vasodilation.<a class="ref" href="#ref1">[1]</a></td>
+                <td>Reduce preload; in heart failure patients on the flat portion of the Frank-Starling curve, they reduce pulmonary congestion without significantly dropping stroke volume.<a class="ref" href="#ref3">[3]</a></td>
+            </tr>
+            <tr>
+                <td><strong>Diuretics</strong> (Furosemide, HCTZ)</td>
+                <td>Reduce circulating blood volume.<a class="ref" href="#ref3">[3]</a></td>
+                <td>Reduce preload; excessive use can lead to hypotension.<a class="ref" href="#ref3">[3]</a></td>
+            </tr>
+            <tr>
+                <td><strong>Positive Inotropes</strong> (Digitalis, Dopamine, Milrinone)</td>
+                <td>Increase intracellular calcium concentrations, enhancing actin-myosin interaction.<a class="ref" href="#ref3">[3]</a></td>
+                <td>Shift the depressed Frank-Starling curve upward, increasing SV and CO at a given preload.<a class="ref" href="#ref3">[3]</a></td>
+            </tr>
+            <tr>
+                <td><strong>Arteriolar Vasodilators</strong> (Hydralazine)</td>
+                <td>Decrease afterload by relaxing arteriolar smooth muscle.<a class="ref" href="#ref3">[3]</a></td>
+                <td>Shift the Frank-Starling curve upward, improving ventricular emptying and secondarily decreasing preload and pulmonary symptoms.<a class="ref" href="#ref3">[3]</a></td>
+            </tr>
+            <tr>
+                <td><strong>Vasopressors</strong> (Epinephrine)</td>
+                <td>Agonise alpha receptors to increase smooth muscle tone.<a class="ref" href="#ref4">[4]</a></td>
+                <td>Increase SVR; used in life-threatening drops in BP such as anaphylactic shock.<a class="ref" href="#ref1">[1]</a></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p>Combination therapy — for example, a vasodilator plus a positive inotropic agent — can provide a larger increase in stroke volume than monotherapy, though it usually fails to restore the Frank-Starling curve to normal levels.<a class="ref" href="#ref3">[3]</a></p>
+</div>
+
+<!-- ====== 16. REFERENCES ====== -->
+<div class="card-section" id="references">
+    <h2>16 &mdash; References</h2>
+    <ol class="ref-list list-decimal pl-6">
+        <li id="ref1">Pollock JD, Murray IV, Bordes SJ, Makaryus AN. <em>Physiology, Cardiovascular Hemodynamics.</em> StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; Updated March 13, 2023. Available from: <a href="https://www.ncbi.nlm.nih.gov/books/NBK470310/" target="_blank" style="color:#4c1d95;">https://www.ncbi.nlm.nih.gov/books/NBK470310/</a></li>
+        <li id="ref2">King J, Lowery DR. <em>Physiology, Cardiac Output.</em> StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; Updated September 2023. Available from: <a href="https://www.ncbi.nlm.nih.gov/books/NBK470455/" target="_blank" style="color:#4c1d95;">https://www.ncbi.nlm.nih.gov/books/NBK470455/</a></li>
+        <li id="ref3">Delicce AV, Makaryus AN. <em>Physiology, Frank Starling Law.</em> StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; Updated May 2023. Available from: <a href="https://www.ncbi.nlm.nih.gov/books/NBK470295/" target="_blank" style="color:#4c1d95;">https://www.ncbi.nlm.nih.gov/books/NBK470295/</a></li>
+        <li id="ref4">Trammel JE, Sapra A. <em>Physiology, Systemic Vascular Resistance.</em> StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; Updated July 10, 2023. Available from: <a href="https://www.ncbi.nlm.nih.gov/books/NBK556075/" target="_blank" style="color:#4c1d95;">https://www.ncbi.nlm.nih.gov/books/NBK556075/</a></li>
+        <li id="ref5">Pollock JD, Makaryus AN. <em>Physiology, Cardiac Cycle.</em> StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; Updated September 2023. Available from: <a href="https://www.ncbi.nlm.nih.gov/books/NBK459327/" target="_blank" style="color:#4c1d95;">https://www.ncbi.nlm.nih.gov/books/NBK459327/</a></li>
+        <li id="ref6">Mele D, et al. <em>Haemodynamic monitoring in acute heart failure.</em> PMC. Published August 20, 2022. Available from: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9421519/" target="_blank" style="color:#4c1d95;">https://pmc.ncbi.nlm.nih.gov/articles/PMC9421519/</a></li>
+        <li id="ref7">Secomb TW. <em>Hemodynamics.</em> Comprehensive Physiology. PMC 2016. Available from: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4958049/" target="_blank" style="color:#4c1d95;">https://pmc.ncbi.nlm.nih.gov/articles/PMC4958049/</a></li>
+        <li id="ref8">Abraham WT, et al. <em>Remote Hemodynamic Monitoring of Pulmonary Artery Pressures in Patients With Chronic Heart Failure (MONITOR-HF).</em> American College of Cardiology, 2024. Available from: <a href="https://www.acc.org/latest-in-cardiology/clinical-trials/2023/07/18/17/21/monitor-hf" target="_blank" style="color:#4c1d95;">https://www.acc.org/latest-in-cardiology/clinical-trials/2023/07/18/17/21/monitor-hf</a></li>
+    </ol>
+</div>
+
+<!-- FOOTER -->
+<div style="text-align:center; padding:2rem 0; color:#94a3b8; font-size:.8rem;">
+    <p>Haemodynamics in Cardiology — Comprehensive Reference Page</p>
+    <p>Content sourced from peer-reviewed medical literature. For educational purposes only — not a substitute for professional medical advice.</p>
+</div>
+
+</div><!-- /container -->
+</body>
+</html>
